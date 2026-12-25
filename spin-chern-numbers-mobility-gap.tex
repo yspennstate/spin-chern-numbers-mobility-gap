@@ -1,0 +1,459 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable,tikz}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title{Spin-Chern numbers in a mobility gap}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Prodan's spin-Chern numbers are defined from the spectral projections of $P\sigma_zP$, where $P$ is a Fermi projection and $\sigma_z$ the spin. We study them when the Hamiltonian has a mobility gap and no spectral gap. If $P$ has finite localisation length and $P\sigma_zP$ has a gap $(-g,g)$ on the range of $P$, then the two spin-resolved projections have localisation length at most $2/g$ times that of $P$, and the spin-Chern numbers are integers which add up to the Chern number and stay constant along continuous paths. Neither gap can be taken for granted. We give a time-reversal broken model in which the Hamiltonian keeps a spectral gap while a spin-Chern number jumps and the spin-resolved localisation length is infinite, and we show that for independent identically distributed disorder the spectral gap of $P\sigma_zP$ can be closed by rare regions even where the Hamiltonian is completely localised.
+\end{abstract}
+
+\maketitle
+\pagestyle{plain}
+
+\section{Introduction}
+
+For a two-dimensional insulator with spin, the spin component $\sigma_z$ need not commute with the Hamiltonian $H$. Spin-Chern numbers were introduced for finite samples with twisted boundary conditions by Sheng, Weng, Sheng and Haldane \cite{SWSH}. Prodan \cite{Prodan09} proposed to split the Fermi projection $P$ according to the sign of $P\sigma_zP$: if this operator has a spectral gap at $0$ on the range of $P$, one obtains two projections $P_+$ and $P_-$ and their Chern numbers $C_+$ and $C_-$. Robustness was argued in \cite{Prodan09} while both the gap of $H$ and the gap of $P\sigma_zP$ stay open. The review \cite{ProdanReview} treats the wider regime in which only the spectrum of $P\sigma_zP$ near the origin is localised. Proposition~7.2 there states that the spin-Chern number is then well defined and quantised, and that its invariance can be established under additional assumptions. The review also asks for the relation between the localisation lengths of $P_\pm$ and of $P$. Numerical work \cite{XuSheng,ShulmanProdan} indicates that the two gaps behave independently. Edge currents under a spectral gap of $H$ were studied in \cite{SB13}, the relation with the $\Z_2$ index of Kane and Mele \cite{KaneMele} in \cite{SB13,DollSB}, and the $\Z_2$ index in a mobility gap in \cite{BSS}. Index theorems for Chern numbers under a mobility gap are in \cite{BvESB,BourneProdan}. Wilson loop formulas for the spin-Chern number, under a spin gap, are given in \cite{HattoriUchida}.
+
+We prove that the splitting survives when $H$ has only a mobility gap, the setting in which the bulk and edge Hall conductances were shown to agree \cite{EGS}. Write $\Lambda(P)$ for the localisation length of $P$, defined in \cref{sec:setting}; it measures how far from the diagonal the matrix elements of $P$ reach. The first result is that if $\Lambda(P)<\infty$ and $P\sigma_zP$ has a spectral gap $(-g,g)$ on the range of $P$, then
+\[
+\Lambda(P_\pm)\le\frac{2}{g}\,\Lambda(P),
+\]
+so that $C_\pm$ are integers with $C_++C_-=C(P)$. In detail, the results are as follows.
+\begin{itemize}
+\item If $P$ has finite localisation length and $P\sigma_zP$ has a spectral gap $(-g,g)$, then $P_\pm$ have localisation length at most $(2/g)$ times that of $P$ (\cref{thm:main}). No spectral gap of $H$ is used.
+\item The same conclusions hold under a spin mobility gap, where localisation of $P_\pm$ is a hypothesis (\cref{thm:mobility}).
+\item Without the spin gap, $P$ can be exponentially localised while $P_+$ has infinite localisation length (\cref{prop:jump}).
+\item For independent disorder the spectral gap of $P\sigma_zP$ is almost surely closed by rare regions under a condition on a single translation invariant comparison operator (\cref{thm:rare}), and the condition is met at strong disorder in an explicit model (\cref{sec:example}).
+\end{itemize}
+
+The paper is organised as follows. \Cref{sec:setting} fixes the setting and \cref{sec:lemmas} collects three lemmas. The positive results are in \cref{sec:gap,sec:mobility,sec:deloc}, the two obstructions and the example in \cref{sec:jump,sec:rare,sec:example}, and \cref{sec:open} lists open problems. A table of notation is at the end.
+
+\section{Setting}\label{sec:setting}
+
+\phantomsection\label{n:space}Let $\mathcal H=\ell^2(\Z^2)\otimes\C^M$ with $\C^M=\C^2\otimes\C^{M'}$, the factor $\C^2$ carrying the spin, and let $\Sigma=\sigma_z\otimes 1$, so that $\|\Sigma\|=1$. Let $(\Omega,\PP)$ carry an ergodic action of $\Z^2$; all operator families $A_\omega$ below are bounded and covariant. Put $\TT(A)=\E\tr\langle0|A|0\rangle$ and
+\[
+\|A\|_2^2=\TT(A^*A)=\E\sum_{x\in\Z^2}\|A(x,0)\|_\HS^2 ,
+\]
+\phantomsection\label{n:norm}and write $L^2$ for the space of covariant families with $\|A\|_2<\infty$. The derivations $d_jA=i[X_j,A]$, $j=1,2$, have kernels $i(x_j-y_j)A(x,y)$. \phantomsection\label{n:lambda}For a covariant projection $P$ set
+\[
+\Lambda(P)^2=\|d_1P\|_2^2+\|d_2P\|_2^2=\E\sum_x|x|^2\|P(x,0)\|_\HS^2,
+\qquad C(P)=2\pi i\,\TT\big(P[d_1P,d_2P]\big).
+\]
+We call $\Lambda(P)$ the localisation length of $P$. If $\Lambda(P)<\infty$ then $C(P)$ is an integer, equal to an almost surely constant Fredholm index \cite{BvESB}; see also \cite{BourneProdan}.
+
+\phantomsection\label{n:that}The operator $P\Sigma P$ restricted to $\Ran P$ is studied through
+\[
+\hat T=P\Sigma P-(1-P)=P(\Sigma+1)P-1,
+\]
+which has spectrum in $[-1,1]$ and equals $-1$ on $\Ran(1-P)$.
+
+\begin{definition}
+\phantomsection\label{n:gap}The projection $P$ has a \emph{spin gap} $g>0$ if almost surely the spectrum of $P\Sigma P$ on $\Ran P$ does not meet $(-g,g)$. In that case $P_+=\chi_{(0,\infty)}(P\Sigma P|_{\Ran P})$, $P_-=P-P_+$ and $C_\pm=C(P_\pm)$.
+\end{definition}
+
+\section{Three lemmas}\label{sec:lemmas}
+
+The proofs rest on three facts: the Chern number is additive over orthogonal projections, the derivative of a function of an operator is controlled by the derivative of the operator, and the Chern number is continuous along a path of projections.
+
+\begin{lemma}\label{lem:add}
+If $R_1,R_2$ are orthogonal covariant projections with finite localisation length, then $C(R_1+R_2)=C(R_1)+C(R_2)$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:add}Let $R_3=1-R_1-R_2$ and $F(Q)=\TT(Q\,d_1Q\,d_2Q\,Q-Q\,d_2Q\,d_1Q\,Q)$, so that $C=2\pi iF$. For $a\ne b$ let $B_j^{ab}=R_a(d_jR_b)R_b$. Since $R_aR_b=0$ one also has $B_j^{ab}=-R_a(d_jR_a)R_b$, and all $B_j^{ab}$ lie in $L^2$ (for $b=3$ use $d_jR_3=-d_j(R_1+R_2)$). Let $h(a,b)=\TT(B_1^{ab}B_2^{ba})$ and $\psi(a,b)=h(a,b)-h(b,a)$, antisymmetric in $a,b$. \phantomsection\label{n:q}For a projection $Q$ one has $Q(dQ)Q=0$, so $F(Q)$ is the trace of $Q\,d_1Q\,(1-Q)\,d_2Q\,Q$ minus the same with the indices exchanged. For $Q=R_a$, the identities $R_a(dR_a)R_b=-B^{ab}$ and $R_b(dR_a)R_a=B^{ba}$ and cyclicity of $\TT$ give $F(R_a)=-\sum_{b\ne a}\psi(a,b)$. For $Q=R_1+R_2$ we have $Q(d_1Q)R_3=-(B_1^{13}+B_1^{23})$ and $R_3(d_2Q)Q=B_2^{31}+B_2^{32}$, and under the trace only equal upper indices survive, so $F(Q)=-(\psi(1,3)+\psi(2,3))$. Adding the formulas for $a=1,2$ and using $\psi(1,2)+\psi(2,1)=0$ gives $F(R_1)+F(R_2)=F(R_1+R_2)$.
+\end{proof}
+
+\begin{lemma}\label{lem:calc}
+Let $A=A^*$ be covariant and bounded with $d_jA\in L^2$, let $K$ be a compact set containing the spectrum of $A$ almost surely, let $I$ be a compact interval containing $K$ and $f\in C^1(I)$. \phantomsection\label{n:phi}Then $d_jf(A)=\Phi_f(L_A,R_A)\,d_jA$, where $L_A,R_A$ are left and right multiplication by $A$ on $L^2$ and $\Phi_f(a,b)=(f(a)-f(b))/(a-b)$, $\Phi_f(a,a)=f'(a)$. In particular $\|d_jf(A)\|_2\le\sup_{a,b\in K}|\Phi_f(a,b)|\,\|d_jA\|_2$.
+\end{lemma}
+
+\begin{proof}
+The operators $L_A$ and $R_A$ are commuting self-adjoint operators on $L^2$ with spectrum in $K$. For $f(t)=t^n$ the Leibniz rule gives $d_j(A^n)=\sum_{k=0}^{n-1}A^k(d_jA)A^{n-1-k}$, which is the claim. \phantomsection\label{n:poly}Take polynomials $p_n\to f$ in $C^1(I)$. Then $p_n(A)\to f(A)$ in norm and $\Phi_{p_n}\to\Phi_f$ uniformly on $I\times I$, so both sides converge; $d_j$ is closed because kernels converge entrywise. The bound is the spectral theorem for the commuting pair, whose joint spectrum lies in $K\times K$.
+\end{proof}
+
+Only the values of $\Phi_f$ on $K\times K$ enter, so $f$ may be steep inside a gap of $K$.
+
+\begin{lemma}\label{lem:cont}
+Let $s\mapsto P_s$ be covariant projections indexed by a metric space such that (i) $d_jP_s\in L^2$ depends continuously on $s$ in $L^2$, and (ii) every matrix element $P_s(x,y)$ depends continuously on $s$ in probability. Then $(P_s-P_{s_0})K\to0$ in $L^2$ for every $K\in L^2$ as $s\to s_0$, and $s\mapsto C(P_s)$ is continuous.
+\end{lemma}
+
+\begin{proof}
+Let $s_n\to s_0$ and pass to a subsequence along which all matrix elements converge almost surely. Uniformly bounded operators with convergent matrix elements converge weakly, and projections converging weakly to a projection converge strongly. Hence $\|(P_{s_n}-P_{s_0})K\|_2^2=\E\sum_e\|(P_{s_n}-P_{s_0})Ke\|^2\to0$ by dominated convergence, the sum running over a basis at the origin. Every sequence has such a subsequence, which proves the first claim. With $P=P_{s_0}$,
+\[
+P_s\,d_1P_s-P\,d_1P=P_s(d_1P_s-d_1P)+(P_s-P)\,d_1P\to0\quad\text{in }L^2
+\]
+by (i) and the first claim. Taking adjoints, an isometry of $L^2$, we get $(d_1P_s)P_s\to(d_1P)P$. Therefore $\TT(P_s\,d_1P_s\,d_2P_s)=\langle (d_1P_s)P_s,d_2P_s\rangle_2$ is continuous, and so is the term with the indices exchanged.
+\end{proof}
+
+\begin{remark}\label{rem:hyp}
+\phantomsection\label{n:hyp}Suppose that on an energy interval the operators $H_s$ are uniformly bounded and of finite range, the range independent of $s$, that their matrix elements are continuous in probability in $s$, and that they obey a fractional moment bound $\E|G_s(x,y;E+i\eta)|^\tau\le Ce^{-\mu|x-y|}$, $0<\tau<1$, uniformly in $s$. The contour argument of \cite{AG} gives $\E\|P_s(x,0)\|^2\le C'e^{-\mu'|x|}$ uniformly. Along a subsequence on which all matrix elements converge almost surely, $H_s$ converges strongly. If moreover $E_s$ is continuous in $s$ and almost surely not an eigenvalue of the limit, then $P_s=\chi_{(-\infty,E_s]}(H_s)$ converges strongly along that subsequence \cite[Theorem VIII.24]{RS}, applied to $H_s-E_s$. This gives (ii), and (i) follows from the uniform decay. A spectral gap at $E_s$ is a special case.
+\end{remark}
+
+\section{The spin gap}\label{sec:gap}
+
+We first assume a gap of $P\Sigma P$. \Cref{fig:gap} shows the function used to cut out $P_+$.
+
+\begin{theorem}\label{thm:main}
+\textup{(a)} Let $P$ be a covariant projection with $\Lambda(P)<\infty$ and a spin gap $g$. Then
+\[
+\Lambda(P_\pm)\le\frac{2}{g}\,\Lambda(P).
+\]
+Consequently $C_+$ and $C_-$ are integers and $C_++C_-=C(P)$.
+
+\textup{(b)} \phantomsection\label{n:path}Let $S$ be connected and let $P_s$, $s\in S$, satisfy the assumptions of \cref{lem:cont} and have a spin gap $g$, locally uniform in $s$. Then $C_+(s)$ and $C_-(s)$ are constant and add up to $C(P_s)$.
+\end{theorem}
+
+\begin{proof}
+(a) The operator $\hat T$ has spectrum in $K=[-1,-g]\cup[g,1]$. Since $\Sigma$ commutes with $X$,
+\[
+d_j\hat T=(d_jP)(\Sigma+1)P+P(\Sigma+1)(d_jP),
+\]
+so $\|d_j\hat T\|_2\le4\|d_jP\|_2$. Take $f\in C^1$ with $f=0$ on $[-1,-g]$ and $f=1$ on $[g,1]$. Then $f(\hat T)=P_+$, and on $K\times K$ one has $|\Phi_f|\le1/(2g)$, with $\Phi_f=0$ when $a,b$ lie in the same piece. \Cref{lem:calc} gives $\|d_jP_+\|_2\le(2/g)\|d_jP\|_2$. For $P_-$ use $\hat T'=P(\Sigma-1)P+1$, which equals $+1$ on $\Ran(1-P)$, and the function $1-f$. Integrality is \cite{BvESB} and additivity is \cref{lem:add}.
+
+(b) By \cref{lem:cont} it is enough to check its two assumptions for $P_{+,s}$. Strong convergence of $P_s$ along subsequences, as in the proof of \cref{lem:cont}, gives strong convergence of $\hat T_s$ and so of $P_{+,s}=f(\hat T_s)$. This is (ii). By \cref{lem:cont} and adjoints, $d_j\hat T_s$ is continuous in $L^2$, and $L_{\hat T_s},R_{\hat T_s}$ converge strongly on $L^2$. They commute and are uniformly bounded, so $\Phi_f(L_{\hat T_s},R_{\hat T_s})$ converges strongly, and \cref{lem:calc} gives (i). The argument for $P_{-,s}$ is the same. So $C_\pm(s)$ are continuous and integer valued, hence constant on $S$.
+\end{proof}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=4.2cm,y=2.2cm]
+\draw[->] (-1.15,0)--(1.2,0) node[right]{$t$};
+\draw[->] (0,-0.1)--(0,1.3);
+\draw[line width=3pt,blue!55] (-1,0)--(-0.3,0);
+\draw[line width=3pt,blue!55] (0.3,0)--(1,0);
+\draw[thick,red!75!black] (-1.1,0)--(-0.3,0) .. controls (0,0) and (0,1) .. (0.3,1)--(1.1,1) node[above left,black]{$f(t)$};
+\foreach \x/\l in {-1/{-1},-0.3/{-g},0.3/{g},1/1} {\draw (\x,0.04)--(\x,-0.04) node[below]{$\l$};}
+\end{tikzpicture}
+\caption{The spectrum of $\hat T$ (thick) lies outside $(-g,g)$, and $f$ rises from $0$ to $1$ inside the gap. Only the differences $f(a)-f(b)$ with $a,b$ in the spectrum enter the bound of \cref{thm:main}, and they give the factor $1/(2g)$.}\label{fig:gap}
+\end{figure}
+
+The reason for the bound is that $P_+$ is a function of $P\Sigma P$ which only has to jump inside the gap, while $\Sigma$ commutes with position, so that the derivative of $P\Sigma P$ is controlled by that of $P$. In the simplest case, where the spin is conserved, $\Sigma$ commutes with $P$, the gap is $g=1$ and $P_\pm=P(1\pm\Sigma)/2$. The kernels of $P_+$ and $P_-$ are then orthogonal in the Hilbert--Schmidt inner product, so $\Lambda(P_+)^2+\Lambda(P_-)^2=\Lambda(P)^2$; the constant in the theorem is not optimal there.
+
+The theorem covers paths in the Fermi energy, in the strength of the disorder or in the parameters of $H$, as long as the three conditions hold along the path.
+
+\section{The spin mobility gap}\label{sec:mobility}
+
+When the spectrum of $P\Sigma P$ fills a neighbourhood of zero, the cut can still be made if $0$ is not an eigenvalue.
+
+\begin{theorem}\label{thm:mobility}\phantomsection\label{n:mob}
+Let $S$ be connected and let $P_s$ satisfy the assumptions of \cref{lem:cont}. Assume that almost surely $0$ is not an eigenvalue of $P_s\Sigma P_s$ on $\Ran P_s$, let $P_{\pm,s}$ be the positive and negative spectral projections, and assume $\sup_s\Lambda(P_{\pm,s})<\infty$ and
+\[
+\lim_{R\to\infty}\sup_s\E\sum_{|x|>R}|x|^2\|P_{\pm,s}(x,0)\|_\HS^2=0.
+\]
+Then $C_+(s)$ and $C_-(s)$ are constant integers with sum $C(P_s)$.
+\end{theorem}
+
+\begin{proof}
+The operator $\hat T_s$ is strongly continuous along subsequences and $0$ is not an eigenvalue, so $P_{+,s}=\chi_{(0,\infty)}(\hat T_s)$ is strongly continuous along them \cite[Theorem VIII.24]{RS}. The uniform tail bound then gives continuity of $d_jP_{+,s}$ in $L^2$ by dominated convergence, and likewise for $P_{-,s}$. By \cref{lem:cont} the numbers $C_\pm(s)$ are continuous in $s$, they are integers by \cite{BvESB}, and they add up to $C(P_s)$ by \cref{lem:add}.
+\end{proof}
+
+This is the regime of \cite[Proposition~7.2]{ProdanReview}. \Cref{thm:mobility} states one explicit set of assumptions, on the projections $P_{\pm,s}$ themselves, under which the invariance holds. Here localisation of $P_\pm$ is assumed. Deriving it for a given random model from a bound on $(P\Sigma P-z)^{-1}$ is a separate problem, since $P\Sigma P$ has no uniform off-diagonal decay.
+
+\section{What this says about delocalisation}\label{sec:deloc}
+
+Read backwards, the theorems above say where states must delocalise when a spin-Chern number is not zero.
+
+\begin{corollary}\phantomsection\label{n:deloc}
+Let $H$ be covariant, let $E_0$ lie below its spectrum, let $P_E=\chi_{(-\infty,E]}(H)$, and suppose $C_+(E_1)\ne0$. Then on $[E_0,E_1]$ at least one of the following fails somewhere: uniform localisation of $P_E$; continuity of the matrix elements of $P_E$ in $E$; a spin gap locally uniform in $E$, or its mobility version in \cref{thm:mobility}. Here uniform localisation means
+\[
+\sup_E\Lambda(P_E)<\infty\qquad\text{and}\qquad\lim_{R\to\infty}\sup_E\E\sum_{|x|>R}|x|^2\|P_E(x,0)\|_\HS^2=0 .
+\]
+\end{corollary}
+
+The alternatives cannot be reduced to delocalisation of $H$ alone. Along an energy path the spin gap is a strong requirement: in a band of Rashba type the states at the bottom have their spin in the plane, so $\sigma_z$ has mean zero there.
+
+With fermionic time-reversal symmetry one can do better, by known results. Then $C_+$ mod $2$ is the $\Z_2$ index \cite{SB13,DollSB} in the gapped case with a spin gap, and the $\Z_2$ index is constant in the Fermi energy inside a mobility gap \cite{BSS}. So a gapped phase with $C_+$ odd forces delocalisation between it and the bottom of the spectrum, with no spin hypothesis along the way. For even $C_+$, or without the symmetry, nothing of this kind follows from the results here.
+
+\section{A jump while the Hamiltonian stays gapped}\label{sec:jump}
+
+\phantomsection\label{n:model}Let $\sigma_1,\sigma_2,\sigma_3$ and $\tau_1,\tau_2,\tau_3$ be Pauli matrices acting on spin and orbital, $\Sigma=\sigma_3$, $M=m+\cos k_1+\cos k_2$, $\eta$ real, and
+\begin{equation}\label{eq:model}
+H(k)=\sin k_1\,\sigma_3\tau_1+\sin k_2\,\tau_2+M\tau_3+\eta\,\sigma_1\tau_1 .
+\end{equation}
+
+\begin{proposition}\label{prop:jump}
+Let $\eta\ne0$ and $P=\chi_{(-\infty,0]}(H)$.
+\begin{itemize}
+\item[\textup{(a)}] $H$ has a spectral gap containing $(-|\eta|,|\eta|)$ for every $m$.
+\item[\textup{(b)}] The eigenvalues of $P\Sigma P$ on $\Ran P$ at quasi-momentum $k$ are $\pm|c|/D$, where $|c|^2=\sin^2k_1+\sin^2k_2+M^2$ and $D^2=|c|^2+\eta^2$. So $P$ has a spin gap if and only if $m\notin\{-2,0,2\}$.
+\item[\textup{(c)}] $|C_+|=1$ for $m\in(-2,0)$, $C_+=0$ for $m<-2$, and $C(P)=0$.
+\item[\textup{(d)}] At $m=-2$, $\Lambda(P)<\infty$ and $\Lambda(P_+)=\infty$, where $P_+=\chi_{(0,\infty)}(P\Sigma P|_{\Ran P})$.
+\end{itemize}
+\end{proposition}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.65cm,y=2.1cm]
+\foreach \m/\sh/\lab in {-1/0/{m=-1},-2/5.1/{m=-2},-3/10.2/{m=-3}} {
+ \begin{scope}[xshift=\sh*1cm]
+ \draw[->] (-3.3,0)--(3.4,0) node[below]{$k_1$};
+ \draw[->] (0,-1.05)--(0,1.15);
+ \foreach \sg in {1,-1} {
+  \draw[thick,blue] plot[domain=-3.14159:3.14159,samples=120] (\x,{\sg*sqrt(((sin(\x r))^2+(\m+1+cos(\x r))^2)/((sin(\x r))^2+(\m+1+cos(\x r))^2+1))});
+ }
+ \node at (0,-1.3) {$\lab$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The two eigenvalues $\pm|c|/D$ of $P\Sigma P$ on $\Ran P$ for the model \eqref{eq:model} with $\eta=1$, along the line $k_2=0$. They meet at $k_1=0$ when $m=-2$, and stay apart for $m=-1$ and $m=-3$.}\label{fig:levels}
+\end{figure}
+
+\begin{proof}[Proof of \cref{prop:jump}]
+(a) The four matrices in \eqref{eq:model} anticommute pairwise and square to $1$, so $H^2=D^2$.
+
+(b) \phantomsection\label{n:c}Let $c$ be the sum of the first three terms and $a=\eta\sigma_1\tau_1$. Then $\Sigma$ commutes with $c$ and anticommutes with $a$. With $\hat H=H/D$, the matrix $K=(\Sigma+\hat H\Sigma\hat H)/2$ commutes with $\hat H$ and $P\Sigma P=KP$. Since $ac=-ca$, one has $H\Sigma H=(c+a)(c-a)\Sigma=(|c|^2-\eta^2-2ca)\Sigma$, hence $K=(|c|^2-ca)\Sigma/D^2=\Sigma(|c|^2+ca)/D^2$. Then $K^2=(|c|^2+a c)(|c|^2+ca)/D^4$ reduces to $|c|^2(|c|^2+\eta^2)/D^4=|c|^2/D^2$. Moreover $\tr(P\Sigma)=-\tr(\hat H\Sigma)/2=0$ and $P$ has rank $2$, so the two eigenvalues are $\pm|c|/D$. Finally $|c|=0$ requires $\sin k_1=\sin k_2=0$ and $M=0$, which happens only for $m\in\{-2,0,2\}$.
+
+(c) At $\eta=0$ the spin is conserved and the two spin blocks are $h_\pm=\pm\sin k_1\tau_1+\sin k_2\tau_2+M\tau_3$, whose lower bands have Chern numbers $\pm1$ for $m\in(-2,0)$ and $0$ for $m<-2$. For $m\notin\{-2,0,2\}$, on the segment from $0$ to $\eta$ the bulk gap is at least $\min_k|c|>0$ and the spin gap is at least $\min_k|c|/D>0$, so \cref{thm:main} keeps $C_\pm$.
+
+(d) By (a), $P$ is analytic in $k$. At $m=-2$ and $k\ne0$ near $0$ one has $P_+(k)=P(k)\,(1+KD/|c|)/2$ and $KD/|c|=\Sigma\,(|c|+(c/|c|)a)/D$. In polar coordinates $k=r(\cos\varphi,\sin\varphi)$ we have $M=O(r^2)$, hence $c/|c|\to\cos\varphi\,\sigma_3\tau_1+\sin\varphi\,\tau_2$, and the limit of $KD/|c|$ as $r\to0$ is
+\[
+\sgn(\eta)\,\big(\cos\varphi\,\sigma_1+\sin\varphi\,\sigma_2\tau_3\big).
+\]
+On the two-dimensional space $\Ran P(0)$, where $\sigma_1\tau_1=-\sgn(\eta)$, the matrices $\sigma_1$ and $\sigma_2\tau_3$ act as anticommuting reflections, so the limit depends on $\varphi$. As $P_+$ is smooth in $(r,\varphi)$ down to $r=0$, this gives $|\nabla P_+|\ge\mathrm{const}/r$, which is not square integrable in two dimensions. By Parseval's identity $\Lambda(P_+)^2=\int|\nabla P_+(k)|_\HS^2\,dk/(2\pi)^2=\infty$.
+\end{proof}
+
+\Cref{fig:levels,fig:phase} show this. Along $\eta=1$ and $m$ from $-1$ to $-3$ the gap of $H$ never closes and $C_+$ changes by one, so the spin gap cannot be dropped from \cref{thm:main}(b). At $m=-2$ the spin-resolved localisation length is infinite while that of $P$ is finite. The same holds with small random disorder added: $H$ stays gapped for $m\in[-3,-1]$ and $C_+$ keeps its values at the two ends by norm continuity, so by \cref{thm:mobility} the spin mobility gap fails somewhere on the path. The term $\eta\sigma_1\tau_1$ breaks time-reversal symmetry.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.1cm,y=1.3cm]
+\draw[->] (-3.4,0)--(-0.4,0) node[right]{$m$};
+\draw[->] (-3.3,-0.1)--(-3.3,1.6) node[above]{$|C_+|$};
+\draw[very thick,blue] (-3.2,0)--(-2,0);
+\draw[very thick,blue] (-2,1)--(-0.6,1);
+\draw[dashed] (-2,0)--(-2,1.35);
+\fill[blue] (-2,0) circle (1.6pt); \fill[blue] (-2,1) circle (1.6pt);
+\foreach \x in {-3,-2,-1} {\draw (\x,0.06)--(\x,-0.06) node[below]{$\x$};}
+\draw (-3.36,1)--(-3.24,1) node[left=4pt]{$1$};
+\node[above] at (-2,1.35) {spin gap closed};
+\end{tikzpicture}
+\caption{The path of \cref{prop:jump} for $\eta\ne0$. The spectral gap of $H$ is open for every $m$, while $|C_+|$ changes by one at $m=-2$, where the spin gap closes.}\label{fig:phase}
+\end{figure}
+
+\section{Rare regions}\label{sec:rare}
+
+\phantomsection\label{n:rare}Let $H_\omega=H_0+V_\omega$, where $H_0$ is translation invariant of finite range and $V_\omega=\sum_x\delta_x\otimes V_x$ with independent identically distributed bounded self-adjoint matrices $V_x$. Let $V_*$ be in the support of the law of $V_x$ and $H_*(k)=H_0(k)+V_*$.
+
+\begin{theorem}\label{thm:rare}
+Suppose there are $k$ and a unit vector $u\in\C^M$ such that $E$ is not in the spectrum of $H_*(k)$, $P_*(k)u=u$ and $P_*(k)\Sigma u=0$, where $P_*(k)=\chi_{(-\infty,E]}(H_*(k))$. Then almost surely $0$ belongs to the spectrum of $P_E\Sigma P_E$ on $\Ran P_E$, where $P_E=\chi_{(-\infty,E]}(H_\omega)$.
+\end{theorem}
+
+\begin{proof}
+\phantomsection\label{n:test}Let $\varphi_L$ be the normalisation of $e^{ik\cdot x}\chi_Lu$, where $\chi_L$ is the indicator of a box of side $L$, and let $H_*=H_0+V_*$. Then $\|(H_*-H_*(k))\varphi_L\|\to0$, hence $\|(h(H_*)-h(H_*(k)))\varphi_L\|\to0$ for continuous $h$, and the same with $\Sigma u$ in place of $u$. Choose $\delta>0$ with no spectrum of $H_*(k)$ in $[E-2\delta,E+2\delta]$, a continuous $h$ with $0\le h\le1$, equal to $1$ up to $E-\delta$ and $0$ from $E+\delta$ on, and a continuous $b$ with $0\le b\le1$, equal to $1$ on $[E-\delta,E+\delta]$ and supported in $(E-2\delta,E+2\delta)$. By the Borel--Cantelli lemma, almost surely there are boxes of every side on which $\|V_x-V_*\|$ is as small as we like. For a fixed polynomial $p$, the vector $p(H_\omega)\varphi$ depends on $V$ only within a fixed distance of the support of $\varphi$. So on such boxes, enlarged by that distance, and with $\varphi_L$ translated there, $\|(h(H_\omega)-h(H_*))\varphi\|$ is small, and the same for $b$ and for $\Sigma\varphi$. Since $h(H_*(k))=P_*(k)$ and $b(H_*(k))=0$, along such vectors
+\[
+\|h(H_\omega)\varphi-\varphi\|,\ \ \|h(H_\omega)\Sigma\varphi\|,\ \ \|b(H_\omega)\varphi\|,\ \ \|b(H_\omega)\Sigma\varphi\|\ \to\ 0.
+\]
+As $|h-\chi_{(-\infty,E]}|\le b$, it follows that $\|P_E\varphi-\varphi\|\to0$ and $\|P_E\Sigma\varphi\|\to0$. Then $\psi=P_E\varphi/\|P_E\varphi\|$ is a unit vector of $\Ran P_E$ with $\|P_E\Sigma\psi\|\to0$.
+\end{proof}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62]
+\foreach \i in {0,...,17} {\foreach \j in {0,...,5} {\pgfmathsetmacro{\g}{mod(int(\i*\i*7+\j*13+\i*\j*5),9)*7+8}
+  \fill[black!\g] (\i*0.55,\j*0.55) circle (2.1pt);}}
+\foreach \i in {6,...,10} {\foreach \j in {1,...,4} {\fill[blue] (\i*0.55,\j*0.55) circle (2.1pt);}}
+\draw[blue,thick,dashed] (2.95,0.2) rectangle (6.1,2.55);
+\draw[blue,thick] (3.5,0.75) rectangle (5.5,2.0);
+\node[right] at (10.1,1.7) {support of $\varphi_L$};
+\draw[->,blue] (10.1,1.7)--(5.55,1.7);
+\node[right] at (10.1,0.5) {$V_x$ close to $V_*$};
+\draw[->,blue] (10.1,0.5)--(6.15,0.5);
+\end{tikzpicture}
+\caption{A rare region. On a large box every $V_x$ is close to the same matrix $V_*$ (inside the dashed line), and the test vector of the proof of \cref{thm:rare} is supported well inside it, so it sees the translation invariant operator $H_0+V_*$.}\label{fig:boxes}
+\end{figure}
+
+The matrix $V_*$ need not commute with $\Sigma$. \Cref{fig:boxes} shows the mechanism.
+
+\section{An example}\label{sec:example}
+
+Let $H_0(k)=\sin k_1\,\sigma_3\tau_1+\sin k_2\,\tau_2+M\tau_3+\lambda\,\sigma_1\tau_2$ with $m=-1$ and $0<\lambda<1$. It is time-reversal invariant and of Bernevig--Hughes--Zhang type \cite{BHZ}. Its $\Z_2$ index is non-trivial, since the gap stays open from $\lambda=0$, where $C_\pm=\pm1$. \phantomsection\label{n:ex}With $s=(\sin k_1,\sin k_2)$,
+\[
+H_0^2=|s|^2+M^2+\lambda^2+2\lambda\,(s_2\sigma_1-s_1\sigma_2\tau_3),
+\]
+and the eigenvalues of $H_0$ are $\pm\sqrt{(|s|\pm\lambda)^2+M^2}$. The gap is $(-(1-\lambda),1-\lambda)$: with $\alpha=\cos k_1$, $\beta=\cos k_2$ one has $|s|^2+M^2=1+2(1-\alpha)(1-\beta)\ge1$, so the distance from $(|s|,M)$ to $(\lambda,0)$ is at least $1-\lambda$, with equality at $k=(0,\pi/2)$. At that point $H_0=\tau_2(1+\lambda\sigma_1)$. If $\tau_2w=w$ and $u$ is the product of the eigenvector $\sigma_1=-1$ with $w$, then $H_0u=(1-\lambda)u$ and $H_0\Sigma u=(1+\lambda)\Sigma u$.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.6cm,y=1.35cm]
+\draw[->] (0,0)--(3.45,0) node[right]{$t$};
+\draw[->] (0,-1.8)--(0,1.9) node[above]{energy};
+\foreach \sg in {1,-1} {
+ \draw[thick,blue] plot[domain=0:3.1416,samples=80] (\x,{\sg*sqrt((abs(sin(\x r))-0.5)^2+cos(\x r)^2)});
+ \draw[thick,red!75!black] plot[domain=0:3.1416,samples=80] (\x,{\sg*sqrt((abs(sin(\x r))+0.5)^2+cos(\x r)^2)});
+}
+\draw[dashed] (0,0.5)--(3.14,0.5) node[right]{$1-\lambda$};
+\draw[dashed] (0,-0.5)--(3.14,-0.5) node[right]{$-(1-\lambda)$};
+\draw (1.5708,0.05)--(1.5708,-0.05) node[below]{$\pi/2$};
+\draw (3.1416,0.05)--(3.1416,-0.05) node[below]{$\pi$};
+\end{tikzpicture}
+\caption{The four bands of $H_0(0,t)$ in the example of \cref{sec:example} at $\lambda=1/2$. The gap edge $1-\lambda$ is reached at $t=\pi/2$, the quasi-momentum used in the construction of the rare regions.}\label{fig:bands}
+\end{figure}
+
+Let $V_x$ be a common scalar at each site, uniform on $[-W,W]$, so that every realisation is time-reversal invariant. The almost sure spectrum is $\sigma(H_0)+[-W,W]$, which contains $0$ if and only if $W\ge1-\lambda$. For $W>1-\lambda$ choose $v_*\in[-W,W]\cap(-1-\lambda,-1+\lambda)$. Then $u$ satisfies the hypothesis of \cref{thm:rare} at $E=0$. Hence \emph{the spin gap at $E=0$ is almost surely closed for every $W>1-\lambda$}. The value $0$ reaches the spectrum at $W=1-\lambda$. For small $\lambda$ and $W$, by contrast, $0$ lies in a spectral gap of $H_\omega$ and the spin gap is open. \Cref{fig:bands} shows the bands and \cref{fig:region} the two regimes.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6cm,y=2.6cm]
+\fill[blue!15] (0,0)--(0,1)--(1,0)--cycle;
+\fill[red!12] (0,1)--(1,0)--(1,1.5)--(0,1.5)--cycle;
+\draw[->] (0,0)--(1.22,0) node[right]{$\lambda$};
+\draw[->] (0,0)--(0,1.65) node[above]{$W$};
+\draw[thick] (0,1)--(1,0);
+\draw (1,0.03)--(1,-0.03) node[below]{$1$};
+\draw (0.015,1)--(-0.015,1) node[left]{$1$};
+\node[align=center] at (0.26,0.24) {$0$ in a spectral\\gap of $H_\omega$};
+\node[align=center] at (0.65,1.1) {$0$ in the spectrum,\\spin gap closed};
+\node[right] at (0.64,0.44) {$W=1-\lambda$};
+\end{tikzpicture}
+\caption{The example at energy $0$. Above the line $W=1-\lambda$ the spin gap is closed almost surely by \cref{thm:rare}; below it $0$ is not in the spectrum of $H_\omega$.}\label{fig:region}
+\end{figure}
+
+With independent entries on the diagonal of $V_x$ in place of a common scalar, the same conclusion holds, although time-reversal invariance is then lost, and for $W$ large the estimate of \cite{AM} gives a fractional moment bound at all energies. Then $E=0$ lies in a mobility gap and there is no spin gap. So a mobility gap does not imply a spin gap, and in this regime only \cref{thm:mobility} can apply.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item For a random model at strong disorder in which $P\Sigma P$ has no gap, is $\Lambda(P_\pm)$ finite? The proof of \cref{thm:main}(a) stops here because $\Phi_f$ is unbounded once $0$ lies in the spectrum of $\hat T$, and $P\Sigma P$ has no uniform off-diagonal decay, so a resolvent estimate of Combes--Thomas type is not available.
+\item For disorder that breaks time-reversal symmetry, does $C_+\ne0$ force $H$ to have delocalised states along every energy path to the bottom of the spectrum? The argument of \cref{sec:deloc} uses the parity of $C_+$, which is defined through the symmetry.
+\item Does the Kane--Mele model with Rashba coupling and independent disorder satisfy the hypothesis of \cref{thm:rare} whenever $E$ enters its spectrum? The verification in \cref{sec:example} uses the eigenvectors of $H_0$ at $k=(0,\pi/2)$, and for another model they have to be computed band by band.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+\sloppy Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par\fussy
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+AI agents produced the mathematics and the text of this paper under the direction of the author, in the author's research system. Sessions of Claude Sonnet 5.6 (Anthropic) formulated the statements, wrote the proofs and the draft, drew the figures, searched for earlier work and checked the proofs. Three sessions took part, each with its own task. The first, a helper agent, derived the statements and proofs. The second assigned that task, read the proofs again, searched the literature and wrote the text. The third had not written the paper and acted as a referee: it checked the proofs of \cref{lem:add,lem:calc,lem:cont}, of \cref{thm:main,thm:mobility,thm:rare}, of \cref{prop:jump} and of the example in \cref{sec:example}, and found no failing step. It did not check the cited papers. The author directed the work. The author takes full responsibility for the mathematical claims, the citations and any remaining errors.
+
+The spin-Chern numbers were introduced by Sheng, Weng, Sheng and Haldane \cite{SWSH}. Their formulation through $P\sigma_zP$, and their robustness while the gaps of $H$ and of $P\sigma_zP$ stay open, are due to Prodan \cite{Prodan09,ProdanReview}. The integrality of the Chern number under finite localisation length is due to Bellissard, van Elst and Schulz-Baldes \cite{BvESB}. The $\Z_2$ statements used in \cref{sec:deloc} are those of \cite{SB13,DollSB} and of Bols, Schenker and Shapiro \cite{BSS}. The subject of the present results is the regime without a spectral gap of $H$.
+
+\section*{Code and data availability}
+\sloppy No step of the proofs relies on computer calculation, and no data were used. The source of this paper is at \url{https://github.com/yspennstate/spin-chern-numbers-mobility-gap}. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}, and the research atlas is at \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.\par\fussy
+
+\begin{thebibliography}{99}
+\bibitem{AG} M. Aizenman and G. M. Graf, \emph{Localization bounds for an electron gas}, J. Phys. A \textbf{31} (1998), 6783--6806.
+\bibitem{AM} M. Aizenman and S. Molchanov, \emph{Localization at large disorder and at extreme energies: an elementary derivation}, Comm. Math. Phys. \textbf{157} (1993), 245--278.
+\bibitem{BvESB} J. Bellissard, A. van Elst and H. Schulz-Baldes, \emph{The noncommutative geometry of the quantum Hall effect}, J. Math. Phys. \textbf{35} (1994), 5373--5451.
+\bibitem{BHZ} B. A. Bernevig, T. L. Hughes and S.-C. Zhang, \emph{Quantum spin Hall effect and topological phase transition in HgTe quantum wells}, Science \textbf{314} (2006), 1757--1761.
+\bibitem{BSS} A. Bols, J. Schenker and J. Shapiro, \emph{Fredholm homotopies for strongly-disordered 2D insulators}, Comm. Math. Phys. \textbf{397} (2023), 1163--1190; arXiv:2110.07068.
+\bibitem{BourneProdan} C. Bourne and E. Prodan, \emph{Non-commutative Chern numbers for generic aperiodic discrete systems}, J. Phys. A \textbf{51} (2018), 235202; arXiv:1712.04136.
+\bibitem{DollSB} N. Doll and H. Schulz-Baldes, \emph{Approximate symmetries and conservation laws in topological insulators and associated $\Z$-invariants}, Ann. Physics \textbf{419} (2020), 168238; arXiv:2004.13093.
+\bibitem{EGS} A. Elgart, G. M. Graf and J. H. Schenker, \emph{Equality of the bulk and edge Hall conductances in a mobility gap}, Comm. Math. Phys. \textbf{259} (2005), 185--221.
+\bibitem{HattoriUchida} K. Hattori and R. Uchida, \emph{Wilson-loop formulations of the spin polarization and the spin Chern number}, arXiv:2610.16246 (2026).
+\bibitem{KaneMele} C. L. Kane and E. J. Mele, \emph{$\Z_2$ topological order and the quantum spin Hall effect}, Phys. Rev. Lett. \textbf{95} (2005), 146802.
+\bibitem{Prodan09} E. Prodan, \emph{Robustness of the spin-Chern number}, Phys. Rev. B \textbf{80} (2009), 125327; arXiv:0904.1894.
+\bibitem{ProdanReview} E. Prodan, \emph{Disordered topological insulators: a non-commutative geometry perspective}, J. Phys. A \textbf{44} (2011), 113001; arXiv:1010.0595.
+\bibitem{RS} M. Reed and B. Simon, \emph{Methods of modern mathematical physics I: Functional analysis}, revised ed., Academic Press, 1980.
+\bibitem{SB13} H. Schulz-Baldes, \emph{Persistence of spin edge currents in disordered quantum spin Hall systems}, Comm. Math. Phys. \textbf{324} (2013), 589--600; arXiv:1207.2480.
+\bibitem{SWSH} D. N. Sheng, Z. Y. Weng, L. Sheng and F. D. M. Haldane, \emph{Quantum spin-Hall effect and topologically invariant Chern numbers}, Phys. Rev. Lett. \textbf{97} (2006), 036808.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{ShulmanProdan} H. Shulman and E. Prodan, \emph{Robust extended states in a topological bulk model with even spin-Chern invariant}, arXiv:1011.5456 (2010).
+\bibitem{XuSheng} Z. Xu, L. Sheng, D. Y. Xing, E. Prodan and D. N. Sheng, \emph{Topologically protected extended states in disordered quantum spin-Hall systems without time-reversal symmetry}, Phys. Rev. B \textbf{85} (2012), 075115; arXiv:1108.2929.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+The third column gives the section, the fourth the place where the symbol is introduced, with its page. Symbols which carry different meanings in different places have one line for each meaning.
+
+\newcommand{\notgroup}[1]{\midrule\multicolumn{4}{@{}l}{\emph{#1}}\\*[2pt]}
+
+\small
+\setlength{\tabcolsep}{6pt}
+\setlength{\LTpre}{2pt}\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\endhead
+\bottomrule
+\endlastfoot
+\notgroup{Conventions and the general setting}
+$\mathcal H$, $M$, $M'$, $\ell^2(\Z^2)$ & Hilbert space and internal dimensions (general setting) & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:space]{page~\pageref*{n:space}}\\
+\addlinespace[7pt]
+$\Sigma$, $\sigma_z$ & spin operator & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:space]{page~\pageref*{n:space}}\\
+\addlinespace[7pt]
+$\E$, $\PP$, $\Omega$, $\omega$ & expectation, probability, sample space, sample point & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:space]{page~\pageref*{n:space}}\\
+\addlinespace[7pt]
+$\TT$, $\|\cdot\|_2$, $\|\cdot\|_\HS$, $L^2$ & trace per unit volume, its norm, Hilbert--Schmidt norm, covariant families of finite norm & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:norm]{page~\pageref*{n:norm}}\\
+\addlinespace[7pt]
+$\tr$, $X_j$, $d_j$ & matrix trace, position operators, derivations & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:norm]{page~\pageref*{n:norm}}\\
+\addlinespace[7pt]
+$\Lambda(P)$, $C(P)$ & localisation length and Chern number of a projection & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:lambda]{page~\pageref*{n:lambda}}\\
+\addlinespace[7pt]
+$\hat T$, $\Ran$ & regularised spin operator; range & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:that]{page~\pageref*{n:that}}\\
+\addlinespace[7pt]
+$g$, $P_\pm$, $C_\pm$, $\chi$ & spin gap, spin-resolved projections and Chern numbers, spectral or indicator function & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:gap]{page~\pageref*{n:gap}}\\
+\addlinespace[7pt]
+$\Z$, $\Z_2$, $\C$, $\C^M$, $A$, $A_\omega$, $x$, $y$ & integers, integers mod 2, complex numbers, internal space, covariant family, lattice sites & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:space]{page~\pageref*{n:space}}\\
+\addlinespace[7pt]
+\notgroup{Proofs}
+$R_a$, $R_1$, $R_2$, $R_3$, $B_j^{ab}$, $F$, $h(a,b)$, $\psi$ & projections and auxiliary traces in the additivity lemma & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[n:add]{page~\pageref*{n:add}}\\
+\addlinespace[7pt]
+$\Phi_f$, $L_A$, $R_A$ & divided difference; left and right multiplication & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[n:phi]{page~\pageref*{n:phi}}\\
+\addlinespace[7pt]
+$S$, $s$, $P_s$, $H_s$ & parameter set and path of projections and operators & \hyperref[sec:gap]{Section~\ref*{sec:gap}} & \hyperref[n:path]{page~\pageref*{n:path}}\\
+\addlinespace[7pt]
+$Q$ & a projection & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[n:q]{page~\pageref*{n:q}}\\
+\addlinespace[7pt]
+$I$, $K$, $f$, $p_n$, $s_n$, $s_0$ & interval, compact set, function, polynomials, a sequence in $S$ and its limit; $K$ is here a set & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[n:poly]{page~\pageref*{n:poly}}\\
+\addlinespace[7pt]
+$E$, $E_s$, $\eta$, $\tau$, $\mu$, $C$, $C'$, $G_s$ & energy, imaginary part, fractional exponent, decay rates, constants, Green function & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[n:hyp]{page~\pageref*{n:hyp}}\\
+\addlinespace[7pt]
+$P_{\pm,s}$, $P_{+,s}$, $P_{-,s}$ & spin-resolved projections along a path & \hyperref[sec:mobility]{Section~\ref*{sec:mobility}} & \hyperref[n:mob]{page~\pageref*{n:mob}}\\
+\addlinespace[7pt]
+$E_0$, $E_1$, $P_E$ & energies and the spectral projection below $E$ & \hyperref[sec:deloc]{Section~\ref*{sec:deloc}} & \hyperref[n:deloc]{page~\pageref*{n:deloc}}\\
+\addlinespace[7pt]
+\notgroup{The model with a jump}
+$\sigma_j$, $\tau_j$, $\sigma_1$, $\sigma_2$, $\sigma_3$, $\tau_1$, $\tau_2$, $\tau_3$, $M$, $m$, $\eta$, $k$, $H(k)$ & Pauli matrices, mass term and parameters; $M$ is here the mass term & \hyperref[sec:jump]{Section~\ref*{sec:jump}} & \hyperref[n:model]{page~\pageref*{n:model}}\\
+\addlinespace[7pt]
+$c$, $a$, $D$, $K$, $\hat H$, $\sgn$, $r$, $\varphi$ & parts of $H(k)$, $D^2=H^2$, the matrix with $P\Sigma P=KP$, polar coordinates & \hyperref[sec:jump]{Section~\ref*{sec:jump}} & \hyperref[n:c]{page~\pageref*{n:c}}\\
+\addlinespace[7pt]
+\notgroup{Rare regions and the example}
+$H_\omega$, $H_0$, $V_x$, $V_*$, $H_*$, $u$, $P_*$ & random Hamiltonian and comparison operator & \hyperref[sec:rare]{Section~\ref*{sec:rare}} & \hyperref[n:rare]{page~\pageref*{n:rare}}\\
+\addlinespace[7pt]
+$\varphi_L$, $\chi_L$, $h$, $b$, $\delta$, $\psi$ & test vectors and cut-off functions & \hyperref[sec:rare]{Section~\ref*{sec:rare}} & \hyperref[n:test]{page~\pageref*{n:test}}\\
+\addlinespace[7pt]
+$s$, $\lambda$, $W$, $\alpha$, $\beta$, $w$, $v_*$ & quantities of the example; $s=(\sin k_1,\sin k_2)$ & \hyperref[sec:example]{Section~\ref*{sec:example}} & \hyperref[n:ex]{page~\pageref*{n:ex}}\\
+\addlinespace[7pt]
+\end{longtable}
+
+\end{document}
